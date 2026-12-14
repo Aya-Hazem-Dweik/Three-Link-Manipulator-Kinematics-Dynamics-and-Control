@@ -29,7 +29,6 @@
       color: var(--text-main);
       line-height: 1.75;
     }
-    /* العنوان الرئيسي باللون الأخضر الغامق */
     .hero-header {
       background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
       color: #ffffff;
@@ -99,7 +98,6 @@
     .btn-outline:hover {
       background: rgba(255, 255, 255, 0.1);
     }
-    /* البطاقات الخضراء المنسقة */
     .container {
       max-width: 960px;
       margin: -40px auto 50px;
@@ -108,7 +106,7 @@
     .card {
       background: #ffffff;
       border-radius: 14px;
-      padding: 32px;
+      padding: 36px;
       box-shadow: 0 8px 28px rgba(11, 59, 44, 0.08);
       border-top: 4px solid var(--green-mid);
       margin-bottom: 28px;
@@ -117,29 +115,38 @@
       color: var(--green-dark);
       font-size: 1.45rem;
       font-weight: 800;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       padding-bottom: 10px;
       border-bottom: 2px solid var(--green-light);
     }
-    .card p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 14px;
-      text-align: justify;
-    }
-    .card p:last-of-type {
-      margin-bottom: 0;
-    }
-    .meta-note {
-      background: #f8fbf9;
-      border: 1px solid #d5ebe1;
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin-top: 18px;
-      font-size: 0.96rem;
+    .lead-text {
       color: var(--text-main);
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      line-height: 1.8;
     }
-    .meta-note strong {
+    .study-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .study-list li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+    .study-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green-accent);
+      font-weight: bold;
+    }
+    .study-list li strong {
       color: var(--green-dark);
     }
     .topics {
@@ -147,6 +154,8 @@
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 18px;
       margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid #e2efe9;
     }
     .topic-box {
       background: var(--green-light);
@@ -163,8 +172,7 @@
     .topic-box p {
       font-size: 0.95rem;
       color: var(--text-main);
-      text-align: left;
-      margin-bottom: 0;
+      line-height: 1.6;
     }
     .citation-box {
       background: var(--green-light);
@@ -227,36 +235,42 @@
   <main class="container">
     <section class="card">
       <h2>About This Case Study</h2>
-      <p>
-        This case study focuses on the modeling, analysis, and control design of a three-degree-of-freedom (3-DOF) robotic arm consisting of <strong>two prismatic joints and one revolute joint (PPR)</strong>. It covers the complete mathematical formulation required to describe the manipulator's motion—including forward kinematics, inverse kinematics, velocity kinematics, and system dynamics—alongside a suitable control strategy to ensure accurate trajectory tracking and reliable dynamic response.
-      </p>
-      <p>
-        Designed as an academic training exercise, this project aims to help university students master core robotics concepts and serve as an accessible reference for students, researchers, and educators in scientific papers and future case studies.
-      </p>
       
-      <div class="meta-note">
-        <strong>Tools & Theoretical Foundation:</strong> All modeling, simulations, and controller evaluations were implemented using <strong>MATLAB and Simulink</strong>, based on the methodologies presented in <em>“Robot Modeling and Control”</em> (2nd Edition) by Mark W. Spong, Seth Hutchinson, and M. Vidyasagar.
-      </div>
+      <p class="lead-text">
+        This case study focuses on the modeling and control of a <strong>three-degree-of-freedom (3-DOF)</strong> robotic arm consisting of <strong>two prismatic joints and one revolute joint</strong>. Designed as an academic training exercise, it serves as a practical reference for university students, researchers, and educators.
+      </p>
+
+      <ul class="study-list">
+        <li>
+          <strong>Mathematical Modeling & Control:</strong> Develops full forward, inverse, and velocity kinematics alongside system dynamics, paired with a control method for accurate path following and smooth motion response.
+        </li>
+        <li>
+          <strong>Simulation Environment:</strong> Utilizes <strong>MATLAB and Simulink</strong> to clearly model the manipulator, run simulations, and evaluate system performance.
+        </li>
+        <li>
+          <strong>Theoretical Reference:</strong> All analyses and solutions are based on <em>“Robot Modeling and Control”</em> (2nd Edition) by Mark W. Spong, Seth Hutchinson, and M. Vidyasagar.
+        </li>
+      </ul>
 
       <div class="topics">
         <div class="topic-box">
           <h3>1. Kinematics</h3>
-          <p>Forward & Inverse Kinematics, Velocity Kinematics (Jacobian), Denavit-Hartenberg (D-H) parameters, and workspace analysis.</p>
+          <p>Forward & Inverse Kinematics, Velocity Kinematics, Denavit-Hartenberg (D-H) parameters, and workspace analysis.</p>
         </div>
         <div class="topic-box">
           <h3>2. Dynamics</h3>
-          <p>Euler-Lagrange formulation, inertia matrices, Coriolis/centrifugal forces, and gravity terms for the PPR manipulator.</p>
+          <p>Euler-Lagrange equations, inertia matrices, Coriolis forces, and dynamic behavior of the 3-DOF arm.</p>
         </div>
         <div class="topic-box">
           <h3>3. Control & Simulation</h3>
-          <p>Control system design, accurate trajectory tracking, and performance evaluation via MATLAB & Simulink.</p>
+          <p>Controller design for accurate path following and performance evaluation via MATLAB & Simulink.</p>
         </div>
       </div>
     </section>
 
     <section class="card">
       <h2>Academic Citation</h2>
-      <p>To reference this case study in research papers or coursework, use the citation below:</p>
+      <p style="color: var(--text-muted); margin-bottom: 10px;">To reference this case study in research papers or coursework, use the citation below:</p>
       <div class="citation-box">
         <span id="cite-text">Dweik, A. H., & Tahboub, K. A. (2026). <em>Three-Link Manipulator: Kinematics, Dynamics, and Control</em> [Case study].</span>
         <button class="copy-btn" onclick="copyCitation()">Copy Citation</button>
