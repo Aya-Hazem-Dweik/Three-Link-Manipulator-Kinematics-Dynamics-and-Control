@@ -119,41 +119,20 @@
       padding-bottom: 10px;
       border-bottom: 2px solid var(--green-light);
     }
-    .lead-text {
-      color: var(--text-main);
-      font-size: 1.08rem;
-      font-weight: 500;
-      margin-bottom: 20px;
-      line-height: 1.8;
-    }
-    .study-list {
-      list-style: none;
-      margin-bottom: 24px;
-    }
-    .study-list li {
-      position: relative;
-      padding-left: 26px;
-      margin-bottom: 14px;
+    .about-text p {
       color: var(--text-muted);
-      font-size: 1.02rem;
-      line-height: 1.7;
+      font-size: 1.06rem;
+      line-height: 1.85;
+      margin-bottom: 16px;
     }
-    .study-list li::before {
-      content: "✔";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--green-accent);
-      font-weight: bold;
-    }
-    .study-list li strong {
-      color: var(--green-dark);
+    .about-text p:last-child {
+      margin-bottom: 0;
     }
     .topics {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 18px;
-      margin-top: 24px;
+      margin-top: 26px;
       padding-top: 22px;
       border-top: 1px solid #e2efe9;
     }
@@ -236,15 +215,14 @@
     <section class="card">
       <h2>About This Case Study</h2>
       
-      <p class="lead-text">
-        This case study focuses on the modeling and control of a <strong>three-degree-of-freedom (3-DOF)</strong> robotic arm consisting of <strong>two prismatic joints and one revolute joint</strong>. Designed as an academic training exercise, it serves as a practical reference for university students, researchers, and educators.
-      </p>
-
-      <ul class="study-list">
-        <li>
-          <strong>Mathematical Modeling & Control:</strong> Develops full forward, inverse, and velocity kinematics alongside system dynamics, paired with a control method for accurate path following and smooth motion response.
-        </li>
-      </ul>
+      <div class="about-text">
+        <p>
+          In this case study, the design and control of a robotic arm with three degrees of freedom (3-DOF), which consists of two prismatic joints and one revolute joint, are focused on. The mathematical models required to describe the robot’s motion, including forward kinematics, inverse kinematics, velocity kinematics, and dynamics are developed. This case study serves as an academic training exercise and is not necessarily intended to represent a realistic system.
+        </p>
+        <p>
+          In addition to the modeling, a suitable control method is designed to ensure accurate path following and a good response to changes in movement. This project is intended to support university students in learning important concepts in robotics. It is planned that the project will be published on an academic website, allowing it to be used as a reference for students, researchers, and educators in scientific papers and case studies.
+        </p>
+      </div>
 
       <div class="topics">
         <div class="topic-box">
