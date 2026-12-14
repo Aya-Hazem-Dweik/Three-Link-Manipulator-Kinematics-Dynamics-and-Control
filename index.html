@@ -117,19 +117,36 @@
       color: var(--green-dark);
       font-size: 1.45rem;
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       padding-bottom: 10px;
       border-bottom: 2px solid var(--green-light);
     }
     .card p {
       color: var(--text-muted);
       font-size: 1.05rem;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+    .card p:last-of-type {
+      margin-bottom: 0;
+    }
+    .meta-note {
+      background: #f8fbf9;
+      border: 1px solid #d5ebe1;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-top: 18px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+    .meta-note strong {
+      color: var(--green-dark);
     }
     .topics {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 18px;
-      margin-top: 22px;
+      margin-top: 24px;
     }
     .topic-box {
       background: var(--green-light);
@@ -146,6 +163,8 @@
     .topic-box p {
       font-size: 0.95rem;
       color: var(--text-main);
+      text-align: left;
+      margin-bottom: 0;
     }
     .citation-box {
       background: var(--green-light);
@@ -208,19 +227,29 @@
   <main class="container">
     <section class="card">
       <h2>About This Case Study</h2>
-      <p>This case study explores the modeling, analysis, and control design of a three-link robotic manipulator, serving as an applied reference for students, researchers, and educators in robotics.</p>
+      <p>
+        This case study focuses on the modeling, analysis, and control design of a three-degree-of-freedom (3-DOF) robotic arm consisting of <strong>two prismatic joints and one revolute joint (PPR)</strong>. It covers the complete mathematical formulation required to describe the manipulator's motion—including forward kinematics, inverse kinematics, velocity kinematics, and system dynamics—alongside a suitable control strategy to ensure accurate trajectory tracking and reliable dynamic response.
+      </p>
+      <p>
+        Designed as an academic training exercise, this project aims to help university students master core robotics concepts and serve as an accessible reference for students, researchers, and educators in scientific papers and future case studies.
+      </p>
+      
+      <div class="meta-note">
+        <strong>Tools & Theoretical Foundation:</strong> All modeling, simulations, and controller evaluations were implemented using <strong>MATLAB and Simulink</strong>, based on the methodologies presented in <em>“Robot Modeling and Control”</em> (2nd Edition) by Mark W. Spong, Seth Hutchinson, and M. Vidyasagar.
+      </div>
+
       <div class="topics">
         <div class="topic-box">
           <h3>1. Kinematics</h3>
-          <p>Forward & Inverse Kinematics, Denavit-Hartenberg (D-H) parameters, workspace, and singularities.</p>
+          <p>Forward & Inverse Kinematics, Velocity Kinematics (Jacobian), Denavit-Hartenberg (D-H) parameters, and workspace analysis.</p>
         </div>
         <div class="topic-box">
           <h3>2. Dynamics</h3>
-          <p>Euler-Lagrange equations, inertia matrices, Coriolis forces, and gravity compensation.</p>
+          <p>Euler-Lagrange formulation, inertia matrices, Coriolis/centrifugal forces, and gravity terms for the PPR manipulator.</p>
         </div>
         <div class="topic-box">
-          <h3>3. Control</h3>
-          <p>Joint-space and task-space controllers, trajectory tracking, and system stability.</p>
+          <h3>3. Control & Simulation</h3>
+          <p>Control system design, accurate trajectory tracking, and performance evaluation via MATLAB & Simulink.</p>
         </div>
       </div>
     </section>
