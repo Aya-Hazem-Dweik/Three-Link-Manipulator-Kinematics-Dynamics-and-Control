@@ -9,23 +9,19 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      /* لوحة ألوان هادئة ومريحة للعين مخصصة للقراءة الأكاديمية */
-      --primary-dark: #1e3a4c;      /* كحلي أردوازي هادئ للعناوين */
-      --primary-mid: #2c5268;       /* أزرق رمادي متوسط */
-      --primary-accent: #3b7a8c;    /* أزرق مخضر ناعم للتفاصيل */
-      --surface-tint: #eef5f7;      /* خلفية ناعمة جداً للصناديق الداخلية */
-      --border-soft: #d2e2e8;       /* حدود رقيقة غير حادة */
-      --bg-page: #f7f8f6;           /* أبيض دافئ مريح للنظر بدل الأبيض الناصع */
-      --bg-card: #ffffff;           /* أبيض نقي للبطاقات */
-      --text-main: #24333c;         /* رمادي فحمي داكن بدل الأسود الحاد */
-      --text-muted: #526673;        /* رمادي مزرق للنصوص الفرعية */
+      --primary-dark: #1d3b32;
+      --primary-mid: #2b5448;
+      --primary-accent: #3c6e5e;
+      --surface-tint: #eef4f1;
+      --border-soft: #d1e0d9;
+      --bg-page: #f8f9f7;
+      --bg-card: #ffffff;
+      --text-main: #1f2e29;
+      --text-muted: #4f635c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -34,7 +30,6 @@
       line-height: 1.75;
     }
 
-    /* الترويسة بألوان هادئة ومريحة */
     .hero-header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
       color: #ffffff;
@@ -46,7 +41,7 @@
     .hero-tag {
       display: inline-block;
       background: rgba(255, 255, 255, 0.14);
-      color: #e6f2f5;
+      color: #e6f2ed;
       padding: 6px 20px;
       border-radius: 50px;
       font-size: 0.85rem;
@@ -67,7 +62,7 @@
 
     .hero-subtitle {
       font-size: 1.15rem;
-      color: #d9e8ed;
+      color: #d6e8e0;
       font-weight: 500;
       margin-bottom: 32px;
     }
@@ -88,7 +83,7 @@
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.98rem;
-      box-shadow: 0 4px 12px rgba(15, 35, 48, 0.15);
+      box-shadow: 0 4px 12px rgba(15, 35, 28, 0.15);
       transition: all 0.2s ease;
     }
 
@@ -110,11 +105,8 @@
       transition: all 0.2s ease;
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.18); }
 
-    /* البطاقات المنسقة */
     .container {
       max-width: 960px;
       margin: -42px auto 55px;
@@ -125,7 +117,7 @@
       background: var(--bg-card);
       border-radius: 14px;
       padding: 34px;
-      box-shadow: 0 6px 24px rgba(30, 58, 76, 0.06);
+      box-shadow: 0 6px 24px rgba(29, 59, 50, 0.06);
       border: 1px solid var(--border-soft);
       border-top: 4px solid var(--primary-accent);
       margin-bottom: 28px;
@@ -140,10 +132,7 @@
       border-bottom: 1.5px solid var(--surface-tint);
     }
 
-    .card p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
+    .card p { color: var(--text-muted); font-size: 1.02rem; }
 
     .topics {
       display: grid;
@@ -160,9 +149,7 @@
       transition: transform 0.2s ease;
     }
 
-    .topic-box:hover {
-      transform: translateY(-2px);
-    }
+    .topic-box:hover { transform: translateY(-2px); }
 
     .topic-box h3 {
       color: var(--primary-dark);
@@ -171,11 +158,7 @@
       margin-bottom: 6px;
     }
 
-    .topic-box p {
-      font-size: 0.94rem;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
+    .topic-box p { font-size: 0.94rem; color: var(--text-main); line-height: 1.6; }
 
     .citation-box {
       background: var(--surface-tint);
@@ -206,13 +189,8 @@
       white-space: nowrap;
     }
 
-    .copy-btn:hover {
-      background: var(--primary-accent);
-    }
-
-    .copy-btn.copied {
-      background: #2e7d67; /* أخضر هادئ عند تأكيد النسخ */
-    }
+    .copy-btn:hover { background: var(--primary-accent); }
+    .copy-btn.copied { background: #266953; }
 
     iframe {
       width: 100%;
@@ -225,7 +203,7 @@
 
     footer {
       background: var(--primary-dark);
-      color: #d9e8ed;
+      color: #d6e8e0;
       text-align: center;
       padding: 26px 20px;
       font-size: 0.92rem;
@@ -252,7 +230,6 @@
   </header>
 
   <main class="container">
-
     <section class="card">
       <h2>About This Case Study</h2>
       <p>This case study provides a practical and analytical application of core robotics concepts, serving as an applied reference for engineering students, researchers, and educators.</p>
@@ -286,7 +263,6 @@
       <h2>Case Study Preview</h2>
       <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
     </section>
-
   </main>
 
   <footer>
