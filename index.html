@@ -9,60 +9,67 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --burgundy-dark: #4c0519;
-      --burgundy-mid: #700d28;
-      --burgundy-accent: #9f1239;
-      --burgundy-light: #fff1f2;
-      --burgundy-soft: #fecdd3;
-      --bg-page: #fafafa;
-      --text-main: #1f050d;
-      --text-muted: #522b36;
+      /* لوحة ألوان هادئة ومريحة للعين مخصصة للقراءة الأكاديمية */
+      --primary-dark: #1e3a4c;      /* كحلي أردوازي هادئ للعناوين */
+      --primary-mid: #2c5268;       /* أزرق رمادي متوسط */
+      --primary-accent: #3b7a8c;    /* أزرق مخضر ناعم للتفاصيل */
+      --surface-tint: #eef5f7;      /* خلفية ناعمة جداً للصناديق الداخلية */
+      --border-soft: #d2e2e8;       /* حدود رقيقة غير حادة */
+      --bg-page: #f7f8f6;           /* أبيض دافئ مريح للنظر بدل الأبيض الناصع */
+      --bg-card: #ffffff;           /* أبيض نقي للبطاقات */
+      --text-main: #24333c;         /* رمادي فحمي داكن بدل الأسود الحاد */
+      --text-muted: #526673;        /* رمادي مزرق للنصوص الفرعية */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Tajawal', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.75;
     }
 
-    /* العنوان الرئيسي باللون البرغندي الغامق */
+    /* الترويسة بألوان هادئة ومريحة */
     .hero-header {
-      background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy-mid) 100%);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
       color: #ffffff;
-      padding: 70px 20px 85px;
+      padding: 72px 20px 88px;
       text-align: center;
-      border-bottom: 5px solid var(--burgundy-accent);
+      border-bottom: 4px solid var(--primary-accent);
     }
 
     .hero-tag {
       display: inline-block;
-      background: var(--burgundy-accent);
-      color: #ffffff;
-      padding: 7px 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e6f2f5;
+      padding: 6px 20px;
       border-radius: 50px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 1px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       margin-bottom: 18px;
-      border: 1.5px solid var(--burgundy-soft);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .hero-header h1 {
-      font-size: 2.4rem;
+      font-size: 2.35rem;
       font-weight: 800;
       max-width: 840px;
       margin: 0 auto 14px;
       line-height: 1.3;
+      letter-spacing: -0.02em;
     }
 
     .hero-subtitle {
-      font-size: 1.25rem;
-      color: #ffffff;
-      font-weight: 700;
-      margin-bottom: 30px;
+      font-size: 1.15rem;
+      color: #d9e8ed;
+      font-weight: 500;
+      margin-bottom: 32px;
     }
 
     .actions {
@@ -76,65 +83,66 @@
       display: inline-block;
       padding: 13px 28px;
       background: #ffffff;
-      color: var(--burgundy-dark);
+      color: var(--primary-dark);
       text-decoration: none;
       border-radius: 8px;
-      font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      font-weight: 700;
+      font-size: 0.98rem;
+      box-shadow: 0 4px 12px rgba(15, 35, 48, 0.15);
       transition: all 0.2s ease;
     }
 
     .btn-primary:hover {
-      background: var(--burgundy-light);
+      background: var(--surface-tint);
       transform: translateY(-2px);
     }
 
     .btn-outline {
       display: inline-block;
       padding: 13px 26px;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
       text-decoration: none;
       border-radius: 8px;
-      font-weight: 700;
-      font-size: 1rem;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
       transition: all 0.2s ease;
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     /* البطاقات المنسقة */
     .container {
       max-width: 960px;
-      margin: -40px auto 50px;
+      margin: -42px auto 55px;
       padding: 0 20px;
     }
 
     .card {
-      background: #ffffff;
+      background: var(--bg-card);
       border-radius: 14px;
-      padding: 32px;
-      box-shadow: 0 8px 28px rgba(76, 5, 25, 0.08);
-      border-top: 4px solid var(--burgundy-mid);
+      padding: 34px;
+      box-shadow: 0 6px 24px rgba(30, 58, 76, 0.06);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--primary-accent);
       margin-bottom: 28px;
     }
 
     .card h2 {
-      color: var(--burgundy-dark);
-      font-size: 1.45rem;
-      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.4rem;
+      font-weight: 700;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 2px solid var(--burgundy-light);
+      border-bottom: 1.5px solid var(--surface-tint);
     }
 
     .card p {
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .topics {
@@ -145,71 +153,89 @@
     }
 
     .topic-box {
-      background: var(--burgundy-light);
-      border-left: 5px solid var(--burgundy-mid);
-      padding: 18px;
+      background: var(--surface-tint);
+      border-left: 4px solid var(--primary-accent);
+      padding: 20px;
       border-radius: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .topic-box:hover {
+      transform: translateY(-2px);
     }
 
     .topic-box h3 {
-      color: var(--burgundy-dark);
-      font-size: 1.15rem;
-      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.12rem;
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
     .topic-box p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-main);
+      line-height: 1.6;
     }
 
     .citation-box {
-      background: var(--burgundy-light);
-      border: 1px solid var(--burgundy-soft);
-      padding: 15px 18px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-soft);
+      padding: 16px 20px;
       border-radius: 8px;
-      font-size: 0.98rem;
-      color: var(--burgundy-dark);
+      font-size: 0.96rem;
+      color: var(--text-main);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .copy-btn {
-      background: var(--burgundy-dark);
+      background: var(--primary-dark);
       color: #ffffff;
       border: none;
       padding: 9px 18px;
       border-radius: 6px;
-      font-family: 'Tajawal', sans-serif;
-      font-weight: 700;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: background 0.2s ease;
+      white-space: nowrap;
     }
 
     .copy-btn:hover {
-      background: var(--burgundy-accent);
+      background: var(--primary-accent);
+    }
+
+    .copy-btn.copied {
+      background: #2e7d67; /* أخضر هادئ عند تأكيد النسخ */
     }
 
     iframe {
       width: 100%;
       height: 780px;
-      border: 2px solid var(--burgundy-soft);
+      border: 1.5px solid var(--border-soft);
       border-radius: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
       background: #ffffff;
     }
 
     footer {
-      background: var(--burgundy-dark);
-      color: #ffffff;
+      background: var(--primary-dark);
+      color: #d9e8ed;
       text-align: center;
-      padding: 24px;
-      font-size: 0.95rem;
+      padding: 26px 20px;
+      font-size: 0.92rem;
       font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      .hero-header h1 { font-size: 1.85rem; }
+      .card { padding: 24px 20px; }
+      iframe { height: 550px; }
     }
   </style>
 </head>
@@ -252,13 +278,13 @@
       <p>To reference this case study in research papers or coursework, use the citation below:</p>
       <div class="citation-box">
         <span id="cite-text">Dweik, A. H., & Tahboub, K. A. (2026). <em>Three-Link Manipulator: Kinematics, Dynamics, and Control</em> [Case Study]. Open Academic Reference.</span>
-        <button class="copy-btn" onclick="copyCitation()">Copy Citation</button>
+        <button class="copy-btn" onclick="copyCitation(this)">Copy Citation</button>
       </div>
     </section>
 
     <section class="card" id="reader">
       <h2>Case Study Preview</h2>
-      <iframe src="Three-Link%20Manipulator.pdf"></iframe>
+      <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
     </section>
 
   </main>
@@ -268,12 +294,15 @@
   </footer>
 
   <script>
-    function copyCitation() {
+    function copyCitation(btn) {
       const text = document.getElementById('cite-text').innerText;
       navigator.clipboard.writeText(text);
-      const btn = document.querySelector('.copy-btn');
       btn.innerText = 'Copied ✓';
-      setTimeout(() => btn.innerText = 'Copy Citation', 2000);
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerText = 'Copy Citation';
+        btn.classList.remove('copied');
+      }, 2000);
     }
   </script>
 
