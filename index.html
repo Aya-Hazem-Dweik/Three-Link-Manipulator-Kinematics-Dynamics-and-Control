@@ -74,7 +74,9 @@
       backdrop-filter: blur(6px);
     }
 
-    .author-item { text-align: center; }
+    .author-item {
+      text-align: center;
+    }
 
     .author-role {
       display: block;
@@ -167,10 +169,7 @@
       border-bottom: 1.5px solid var(--surface-tint);
     }
 
-    .card p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
+    .card p { color: var(--text-muted); font-size: 1.02rem; }
 
     .topics {
       display: grid;
@@ -196,11 +195,7 @@
       margin-bottom: 6px;
     }
 
-    .topic-box p {
-      font-size: 0.94rem;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
+    .topic-box p { font-size: 0.94rem; color: var(--text-main); line-height: 1.6; }
 
     .citation-box {
       background: var(--surface-tint);
@@ -243,36 +238,6 @@
       background: #ffffff;
     }
 
-    .mobile-pdf-box {
-      display: none;
-      background: var(--surface-tint);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 24px 18px;
-      text-align: center;
-      margin-top: 16px;
-    }
-
-    .mobile-pdf-box p {
-      margin-bottom: 16px;
-      font-size: 0.95rem;
-      color: var(--text-main);
-    }
-
-    .btn-open-full {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--primary-accent);
-      color: #ffffff;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      text-decoration: none;
-    }
-
     footer {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
       color: #ffffff;
@@ -286,6 +251,7 @@
     @media (max-width: 640px) {
       .hero-header { padding: 48px 16px 76px; }
       .hero-header h1 { font-size: 1.65rem; margin-bottom: 20px; }
+      
       .authors-box {
         flex-direction: column;
         gap: 12px;
@@ -293,13 +259,24 @@
         max-width: 340px;
         padding: 14px 18px;
       }
-      .author-divider { width: 75%; height: 1px; }
+      .author-divider {
+        width: 75%;
+        height: 1px;
+      }
       .author-name { font-size: 0.98rem; }
-      .actions { flex-direction: column; align-items: center; width: 100%; }
-      .btn-primary, .btn-outline { width: 100%; max-width: 340px; }
+
+      .actions {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+      .btn-primary, .btn-outline {
+        width: 100%;
+        max-width: 340px;
+      }
+
       .card { padding: 24px 18px; }
-      iframe { display: none; }
-      .mobile-pdf-box { display: block; }
+      iframe { height: 520px; }
     }
   </style>
 </head>
@@ -308,7 +285,7 @@
   <header class="hero-header">
     <span class="hero-tag">ROBOTICS CASE STUDY</span>
     <h1>Three-Link Manipulator: Kinematics, Dynamics, and Control</h1>
-
+    
     <div class="authors-box">
       <div class="author-item">
         <span class="author-role">Prepared by</span>
@@ -322,8 +299,8 @@
     </div>
 
     <div class="actions">
-      <a class="btn-primary" href="Three-Link%20Manipulator.pdf" download>⬇ Download Case Study (PDF)</a>
-      <a class="btn-outline" id="read-online-btn" href="#reader">📄 Read Online</a>
+      <a class="btn-primary" href="Three-Link%20Manipulator.pdf" target="_blank">⬇ Download Case Study (PDF)</a>
+      <a class="btn-outline" href="#reader">📄 Read Online</a>
     </div>
   </header>
 
@@ -331,7 +308,7 @@
     <section class="card">
       <h2>About This Case Study</h2>
       <p>This case study provides a practical and analytical application of core robotics concepts, serving as an applied reference for engineering students, researchers, and educators.</p>
-
+      
       <div class="topics">
         <div class="topic-box">
           <h3>1. Kinematics</h3>
@@ -360,3 +337,25 @@
     <section class="card" id="reader">
       <h2>Case Study Preview</h2>
       <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Eng. Aya Hazem Dweik & Prof. Dr. Karim A. Tahboub — Robotics Case Study
+  </footer>
+
+  <script>
+    function copyCitation(btn) {
+      const text = document.getElementById('cite-text').innerText;
+      navigator.clipboard.writeText(text);
+      btn.innerText = 'Copied ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerText = 'Copy Citation';
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
