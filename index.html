@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
+  <!-- استدعاء مكتبة PDF.js لعرض كامل الصفحات على الجوال والكمبيوتر -->
+  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --primary-dark: #0f172a;
@@ -60,7 +62,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* تنسيق مرتب للأسماء */
     .authors-box {
       display: inline-flex;
       align-items: center;
@@ -74,9 +75,7 @@
       backdrop-filter: blur(6px);
     }
 
-    .author-item {
-      text-align: center;
-    }
+    .author-item { text-align: center; }
 
     .author-role {
       display: block;
@@ -169,7 +168,10 @@
       border-bottom: 1.5px solid var(--surface-tint);
     }
 
-    .card p { color: var(--text-muted); font-size: 1.02rem; }
+    .card p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
 
     .topics {
       display: grid;
@@ -195,7 +197,11 @@
       margin-bottom: 6px;
     }
 
-    .topic-box p { font-size: 0.94rem; color: var(--text-main); line-height: 1.6; }
+    .topic-box p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
 
     .citation-box {
       background: var(--surface-tint);
@@ -229,13 +235,52 @@
     .copy-btn:hover { background: var(--primary-accent); }
     .copy-btn.copied { background: #15803d; }
 
-    iframe {
+    /* تنسيق عارض PDF المتجاوب مع الجوال */
+    .pdf-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-tint);
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      border: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pdf-viewer-container {
       width: 100%;
-      height: 780px;
+      max-height: 780px;
+      overflow-y: auto;
       border: 1.5px solid var(--border-soft);
       border-radius: 10px;
-      margin-top: 16px;
+      margin-top: 12px;
+      background: #e2e8f0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pdf-viewer-container canvas {
+      max-width: 100%;
+      height: auto !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      border-radius: 4px;
       background: #ffffff;
+    }
+
+    .pdf-loading {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     footer {
@@ -251,7 +296,6 @@
     @media (max-width: 640px) {
       .hero-header { padding: 48px 16px 76px; }
       .hero-header h1 { font-size: 1.65rem; margin-bottom: 20px; }
-      
       .authors-box {
         flex-direction: column;
         gap: 12px;
@@ -259,24 +303,16 @@
         max-width: 340px;
         padding: 14px 18px;
       }
-      .author-divider {
-        width: 75%;
-        height: 1px;
-      }
+      .author-divider { width: 75%; height: 1px; }
       .author-name { font-size: 0.98rem; }
-
-      .actions {
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-      }
-      .btn-primary, .btn-outline {
-        width: 100%;
-        max-width: 340px;
-      }
-
+      .actions { flex-direction: column; align-items: center; width: 100%; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 340px; }
       .card { padding: 24px 18px; }
-      iframe { height: 520px; }
+      .pdf-viewer-container {
+        max-height: 75vh;
+        padding: 10px;
+        gap: 10px;
+      }
     }
   </style>
 </head>
@@ -285,7 +321,7 @@
   <header class="hero-header">
     <span class="hero-tag">ROBOTICS CASE STUDY</span>
     <h1>Three-Link Manipulator: Kinematics, Dynamics, and Control</h1>
-    
+
     <div class="authors-box">
       <div class="author-item">
         <span class="author-role">Prepared by</span>
@@ -299,7 +335,7 @@
     </div>
 
     <div class="actions">
-      <a class="btn-primary" href="Three-Link%20Manipulator.pdf" target="_blank">⬇ Download Case Study (PDF)</a>
+      <a class="btn-primary" href="Three-Link%20Manipulator.pdf" download>⬇ Download Case Study (PDF)</a>
       <a class="btn-outline" href="#reader">📄 Read Online</a>
     </div>
   </header>
@@ -308,7 +344,7 @@
     <section class="card">
       <h2>About This Case Study</h2>
       <p>This case study provides a practical and analytical application of core robotics concepts, serving as an applied reference for engineering students, researchers, and educators.</p>
-      
+
       <div class="topics">
         <div class="topic-box">
           <h3>1. Kinematics</h3>
@@ -329,33 +365,3 @@
       <h2>Academic Citation</h2>
       <p>To reference this case study in research papers or coursework, use the citation below:</p>
       <div class="citation-box">
-        <span id="cite-text">Dweik, A. H., & Tahboub, K. A. (2026). <em>Three-Link Manipulator: Kinematics, Dynamics, and Control</em> [Case Study]. Open Academic Reference.</span>
-        <button class="copy-btn" onclick="copyCitation(this)">Copy Citation</button>
-      </div>
-    </section>
-
-    <section class="card" id="reader">
-      <h2>Case Study Preview</h2>
-      <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 Eng. Aya Hazem Dweik & Prof. Dr. Karim A. Tahboub — Robotics Case Study
-  </footer>
-
-  <script>
-    function copyCitation(btn) {
-      const text = document.getElementById('cite-text').innerText;
-      navigator.clipboard.writeText(text);
-      btn.innerText = 'Copied ✓';
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.innerText = 'Copy Citation';
-        btn.classList.remove('copied');
-      }, 2000);
-    }
-  </script>
-
-</body>
-</html>
