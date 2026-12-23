@@ -60,37 +60,37 @@
       letter-spacing: -0.02em;
     }
 
-    /* تنسيق مرتب للأسماء */
+    /* صندوق المؤلفين الموحد */
     .authors-box {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 24px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 14px 28px;
+      padding: 14px 32px;
       border-radius: 12px;
       margin-bottom: 30px;
       backdrop-filter: blur(6px);
     }
 
-    .author-item {
-      text-align: center;
+    .authors-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
-    .author-role {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-      color: #93c5fd;
-      font-weight: 600;
-      margin-bottom: 2px;
+    .authors-list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
     }
 
     .author-name {
-      display: block;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 700;
       color: #ffffff;
       white-space: nowrap;
@@ -98,8 +98,8 @@
 
     .author-divider {
       width: 1px;
-      height: 34px;
-      background: rgba(255, 255, 255, 0.22);
+      height: 20px;
+      background: rgba(255, 255, 255, 0.25);
     }
 
     .actions {
@@ -253,14 +253,17 @@
       .hero-header h1 { font-size: 1.65rem; margin-bottom: 20px; }
       
       .authors-box {
-        flex-direction: column;
-        gap: 12px;
         width: 100%;
         max-width: 340px;
         padding: 14px 18px;
       }
+      .authors-list {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
       .author-divider {
-        width: 75%;
+        width: 60%;
         height: 1px;
       }
       .author-name { font-size: 0.98rem; }
@@ -287,13 +290,10 @@
     <h1>Three-Link Manipulator: Kinematics, Dynamics, and Control</h1>
     
     <div class="authors-box">
-      <div class="author-item">
-        <span class="author-role">Prepared by</span>
+      <span class="authors-label">By</span>
+      <div class="authors-list">
         <span class="author-name">Eng. Aya Hazem Dweik</span>
-      </div>
-      <div class="author-divider"></div>
-      <div class="author-item">
-        <span class="author-role">Supervised by</span>
+        <span class="author-divider"></span>
         <span class="author-name">Prof. Dr. Karim A. Tahboub</span>
       </div>
     </div>
