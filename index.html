@@ -7,8 +7,6 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <!-- مكتبة PDF.js لعرض الملف بألوان الموقع -->
-  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --primary-dark: #0f172a;
@@ -194,161 +192,13 @@
     .copy-btn:hover { background: var(--primary-accent); }
     .copy-btn.copied { background: #15803d; }
 
-    /* عارض PDF مخصص باللون الأزرق الغامق */
-    .custom-pdf-viewer {
-      border: 2px solid var(--primary-mid);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-top: 16px;
-      background: var(--primary-dark);
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
-    }
-
-    .viewer-toolbar {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
-      color: #ffffff;
-      padding: 10px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 2px solid var(--primary-accent);
-      font-size: 0.9rem;
-    }
-
-    .toolbar-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .v-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 5px 11px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .v-btn:hover {
-      background: var(--primary-accent);
-      border-color: var(--primary-accent);
-    }
-
-    .page-indicator {
-      background: rgba(15, 23, 42, 0.6);
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-weight: 600;
-      color: #dbeafe;
-    }
-
-    .viewer-body {
-      display: flex;
-      height: 760px;
-      background: #131c31; /* خلفية زرقاء داكنة لمنطقة العرض */
-    }
-
-    .main-stage {
-      flex: 1;
-      overflow: auto;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 24px;
-    }
-
-    .main-stage canvas {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      background: #ffffff;
-      max-width: 100%;
-      height: auto;
-    }
-
-    /* الشريط الجانبي للمصغرات باللون الأزرق الغامق */
-    .thumbnails-sidebar {
-      width: 190px;
-      background: #0b1120;
-      border-left: 1px solid #1e3a8a;
-      overflow-y: auto;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .thumbnails-sidebar.hidden {
-      display: none;
-    }
-
-    .thumb-item {
-      cursor: pointer;
-      text-align: center;
-      padding: 6px;
-      border-radius: 8px;
-      border: 2px solid transparent;
-      transition: all 0.2s;
+    iframe {
       width: 100%;
-    }
-
-    .thumb-item:hover {
-      background: rgba(37, 99, 235, 0.15);
-    }
-
-    .thumb-item.active {
-      border-color: var(--primary-accent);
-      background: rgba(37, 99, 235, 0.25);
-    }
-
-    .thumb-item canvas {
-      width: 115px;
-      height: auto;
+      height: 780px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      margin-top: 16px;
       background: #ffffff;
-      border-radius: 3px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-      display: block;
-      margin: 0 auto;
-    }
-
-    .thumb-label {
-      color: #93c5fd;
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-top: 5px;
-    }
-
-    /* تخصيص شريط التمرير (Scrollbar) باللون الأزرق */
-    .main-stage::-webkit-scrollbar,
-    .thumbnails-sidebar::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    .main-stage::-webkit-scrollbar-track,
-    .thumbnails-sidebar::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    .main-stage::-webkit-scrollbar-thumb,
-    .thumbnails-sidebar::-webkit-scrollbar-thumb {
-      background: #1e3a8a;
-      border-radius: 4px;
-    }
-    .main-stage::-webkit-scrollbar-thumb:hover,
-    .thumbnails-sidebar::-webkit-scrollbar-thumb:hover {
-      background: #2563eb;
-    }
-
-    .loading-msg {
-      color: #bfdbfe;
-      font-weight: 600;
-      margin-top: 40px;
     }
 
     footer {
@@ -361,12 +211,10 @@
       border-top: 4px solid var(--primary-accent);
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 600px) {
       .hero-header h1 { font-size: 1.85rem; }
       .card { padding: 24px 20px; }
-      .viewer-body { height: 550px; }
-      .thumbnails-sidebar { width: 120px; }
-      .thumb-item canvas { width: 85px; }
+      iframe { height: 550px; }
     }
   </style>
 </head>
@@ -385,3 +233,55 @@
   <main class="container">
     <section class="card">
       <h2>About This Case Study</h2>
+      <p>This case study provides a practical and analytical application of core robotics concepts, serving as an applied reference for engineering students, researchers, and educators.</p>
+      
+      <div class="topics">
+        <div class="topic-box">
+          <h3>1. Kinematics</h3>
+          <p>Forward & Inverse Kinematics, Denavit-Hartenberg (D-H) parameters, workspace, and singularities.</p>
+        </div>
+        <div class="topic-box">
+          <h3>2. Dynamics</h3>
+          <p>Euler-Lagrange equations, inertia matrices, Coriolis forces, and gravity compensation.</p>
+        </div>
+        <div class="topic-box">
+          <h3>3. Control</h3>
+          <p>Joint-space and task-space controllers, trajectory tracking, and system stability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Academic Citation</h2>
+      <p>To reference this case study in research papers or coursework, use the citation below:</p>
+      <div class="citation-box">
+        <span id="cite-text">Dweik, A. H., & Tahboub, K. A. (2026). <em>Three-Link Manipulator: Kinematics, Dynamics, and Control</em> [Case Study]. Open Academic Reference.</span>
+        <button class="copy-btn" onclick="copyCitation(this)">Copy Citation</button>
+      </div>
+    </section>
+
+    <section class="card" id="reader">
+      <h2>Case Study Preview</h2>
+      <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Eng. Aya Hazem Dweik and Prof. Dr. Karim A. Tahboub — Robotics Case Study
+  </footer>
+
+  <script>
+    function copyCitation(btn) {
+      const text = document.getElementById('cite-text').innerText;
+      navigator.clipboard.writeText(text);
+      btn.innerText = 'Copied ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerText = 'Copy Citation';
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
