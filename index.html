@@ -7,8 +7,6 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <!-- استدعاء مكتبة PDF.js لعرض كامل الصفحات على الجوال والكمبيوتر -->
-  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --primary-dark: #0f172a;
@@ -62,6 +60,7 @@
       letter-spacing: -0.02em;
     }
 
+    /* تنسيق مرتب للأسماء */
     .authors-box {
       display: inline-flex;
       align-items: center;
@@ -235,52 +234,43 @@
     .copy-btn:hover { background: var(--primary-accent); }
     .copy-btn.copied { background: #15803d; }
 
-    /* تنسيق عارض PDF المتجاوب مع الجوال */
-    .pdf-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface-tint);
-      padding: 10px 16px;
-      border-radius: 8px;
-      margin-top: 16px;
-      border: 1px solid var(--border-soft);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary-dark);
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .pdf-viewer-container {
+    iframe {
       width: 100%;
-      max-height: 780px;
-      overflow-y: auto;
+      height: 780px;
       border: 1.5px solid var(--border-soft);
       border-radius: 10px;
-      margin-top: 12px;
-      background: #e2e8f0;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .pdf-viewer-container canvas {
-      max-width: 100%;
-      height: auto !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      border-radius: 4px;
+      margin-top: 16px;
       background: #ffffff;
     }
 
-    .pdf-loading {
-      padding: 40px 20px;
+    .mobile-pdf-box {
+      display: none;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 24px 18px;
       text-align: center;
-      color: var(--text-muted);
-      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    .mobile-pdf-box p {
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .btn-open-full {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary-accent);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
     }
 
     footer {
@@ -308,11 +298,8 @@
       .actions { flex-direction: column; align-items: center; width: 100%; }
       .btn-primary, .btn-outline { width: 100%; max-width: 340px; }
       .card { padding: 24px 18px; }
-      .pdf-viewer-container {
-        max-height: 75vh;
-        padding: 10px;
-        gap: 10px;
-      }
+      iframe { display: none; }
+      .mobile-pdf-box { display: block; }
     }
   </style>
 </head>
@@ -336,7 +323,7 @@
 
     <div class="actions">
       <a class="btn-primary" href="Three-Link%20Manipulator.pdf" download>⬇ Download Case Study (PDF)</a>
-      <a class="btn-outline" href="#reader">📄 Read Online</a>
+      <a class="btn-outline" id="read-online-btn" href="#reader">📄 Read Online</a>
     </div>
   </header>
 
@@ -365,3 +352,11 @@
       <h2>Academic Citation</h2>
       <p>To reference this case study in research papers or coursework, use the citation below:</p>
       <div class="citation-box">
+        <span id="cite-text">Dweik, A. H., & Tahboub, K. A. (2026). <em>Three-Link Manipulator: Kinematics, Dynamics, and Control</em> [Case Study]. Open Academic Reference.</span>
+        <button class="copy-btn" onclick="copyCitation(this)">Copy Citation</button>
+      </div>
+    </section>
+
+    <section class="card" id="reader">
+      <h2>Case Study Preview</h2>
+      <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
