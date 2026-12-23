@@ -60,7 +60,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* تنسيق مرتب للأسماء */
     .authors-box {
       display: inline-flex;
       align-items: center;
@@ -299,8 +298,8 @@
     </div>
 
     <div class="actions">
-      <a class="btn-primary" href="Three-Link%20Manipulator.pdf" target="_blank">⬇ Download Case Study (PDF)</a>
-      <a class="btn-outline" href="#reader">📄 Read Online</a>
+      <a class="btn-primary" href="Three-Link%20Manipulator.pdf" download>⬇ Download Case Study (PDF)</a>
+      <a class="btn-outline" href="Three-Link%20Manipulator.pdf" target="_blank">📄 Read Online</a>
     </div>
   </header>
 
@@ -355,7 +354,7 @@
         btn.classList.remove('copied');
       }, 2000);
     }
+  </script>
 
-    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-      const pdfUrl = new URL('Three-Link%20Manipulator.pdf', window.location.href).href;
-      const gview = 'https://' + 'https://google.com' + encodeURIComponent(pdfUrl);
+</body>
+</html>
