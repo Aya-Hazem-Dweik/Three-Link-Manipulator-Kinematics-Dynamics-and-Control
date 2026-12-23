@@ -336,7 +336,7 @@
 
     <section class="card" id="reader">
       <h2>Case Study Preview</h2>
-      <iframe id="pdf-frame" src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
+      <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
     </section>
   </main>
 
@@ -357,4 +357,5 @@
     }
 
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-      const fullPdfUrl = new URL('Three-Link%20Manipulator.pdf', window.location.href).href;
+      const pdfUrl = new URL('Three-Link%20Manipulator.pdf', window.location.href).href;
+      const gview = 'https://' + 'https://google.com' + encodeURIComponent(pdfUrl);
