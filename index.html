@@ -299,8 +299,8 @@
     </div>
 
     <div class="actions">
-      <a class="btn-primary" href="Three-Link%20Manipulator.pdf" download>⬇ Download Case Study (PDF)</a>
-      <a class="btn-outline" id="read-btn" href="#reader">📄 Read Online</a>
+      <a class="btn-primary" href="Three-Link%20Manipulator.pdf" target="_blank">⬇ Download Case Study (PDF)</a>
+      <a class="btn-outline" href="#reader">📄 Read Online</a>
     </div>
   </header>
 
@@ -336,7 +336,7 @@
 
     <section class="card" id="reader">
       <h2>Case Study Preview</h2>
-      <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
+      <iframe id="pdf-frame" src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
     </section>
   </main>
 
@@ -356,12 +356,5 @@
       }, 2000);
     }
 
-    if (window.innerWidth <= 768) {
-      const readBtn = document.getElementById('read-btn');
-      readBtn.href = 'Three-Link%20Manipulator.pdf';
-      readBtn.target = '_blank';
-    }
-  </script>
-
-</body>
-</html>
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      const fullPdfUrl = new URL('Three-Link%20Manipulator.pdf', window.location.href).href;
