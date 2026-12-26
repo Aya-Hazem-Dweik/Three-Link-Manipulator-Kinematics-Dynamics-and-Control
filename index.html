@@ -199,24 +199,37 @@
       color: var(--text-main); 
       line-height: 1.65;
       margin-bottom: 4px;
+      padding-left: 16px;
+      position: relative;
     }
 
     .topic-box p:last-child {
       margin-bottom: 0;
     }
 
+    .topic-box p::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--primary-accent);
+      font-weight: 700;
+    }
+
+    .topic-box p.no-dash {
+      padding-left: 0;
+    }
+
+    .topic-box p.no-dash::before {
+      content: none;
+    }
+
     .topic-box p.sub-item {
-      padding-left: 14px;
+      padding-left: 30px;
       color: var(--text-muted);
-      position: relative;
     }
 
     .topic-box p.sub-item::before {
-      content: "–";
-      position: absolute;
-      left: 2px;
-      color: var(--primary-accent);
-      font-weight: 700;
+      left: 16px;
     }
 
     .citation-box {
@@ -342,7 +355,7 @@
 
         <div class="topic-box">
           <h3>2. Dynamics</h3>
-          <p>Euler–Lagrange Method:</p>
+          <p class="no-dash">Euler–Lagrange Method:</p>
           <p class="sub-item">Inertia Matrix.</p>
           <p class="sub-item">Centrifugal and Coriolis Matrix.</p>
           <p class="sub-item">Gravity Force Vector.</p>
@@ -366,10 +379,4 @@
         <button class="copy-btn" onclick="copyCitation(this)">Copy Citation</button>
       </div>
     </section>
-
-    <section class="card" id="reader">
-      <h2>Case Study Preview</h2>
-      <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
-    </section>
-  </main>
 
