@@ -24,7 +24,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Tajawal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.75;
@@ -191,10 +191,33 @@
       color: var(--primary-dark);
       font-size: 1.12rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .topic-box p { font-size: 0.94rem; color: var(--text-main); line-height: 1.6; }
+    .topic-box p { 
+      font-size: 0.94rem; 
+      color: var(--text-main); 
+      line-height: 1.65;
+      margin-bottom: 4px;
+    }
+
+    .topic-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .topic-box p.sub-item {
+      padding-left: 14px;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .topic-box p.sub-item::before {
+      content: "–";
+      position: absolute;
+      left: 2px;
+      color: var(--primary-accent);
+      font-weight: 700;
+    }
 
     .citation-box {
       background: var(--surface-tint);
@@ -314,21 +337,22 @@
           <p>Forward Kinematics.</p>
           <p>Velocity Kinematics.</p>
           <p>Arm Singularities.</p>
-           <p>Inverse Kinematics.</p>
-          
+          <p>Inverse Kinematics.</p>
         </div>
+
         <div class="topic-box">
           <h3>2. Dynamics</h3>
-          <p>Euler Lagrange Method:</p>
-          <p>inertia matrix.</p>
-          <p>Centrifugal and Coriolis matrix.</p>
-          <p>gravity force vector.</p>
+          <p>Euler–Lagrange Method:</p>
+          <p class="sub-item">Inertia Matrix.</p>
+          <p class="sub-item">Centrifugal and Coriolis Matrix.</p>
+          <p class="sub-item">Gravity Force Vector.</p>
         </div>
+
         <div class="topic-box">
           <h3>3. Control</h3>
-          <p> Independent Joint PID Controller.</p>
-          <p> Feedforward Controller.</p>
-          <p>Multi-variable Nonlinear Controller.</p>
+          <p>Independent Joint PID Controller.</p>
+          <p>Feedforward Controller.</p>
+          <p>Multi-Variable Nonlinear Controller.</p>
           <p>Joint Space Inverse Dynamics Controller.</p>
         </div>
       </div>
@@ -349,22 +373,3 @@
     </section>
   </main>
 
-  <footer>
-    © 2026 Eng. Aya Hazem Dweik & Prof. Dr. Karim A. Tahboub — Robotics Case Study
-  </footer>
-
-  <script>
-    function copyCitation(btn) {
-      const text = document.getElementById('cite-text').innerText;
-      navigator.clipboard.writeText(text);
-      btn.innerText = 'Copied ✓';
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.innerText = 'Copy Citation';
-        btn.classList.remove('copied');
-      }, 2000);
-    }
-  </script>
-
-</body>
-</html>
