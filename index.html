@@ -379,4 +379,30 @@
         <button class="copy-btn" onclick="copyCitation(this)">Copy Citation</button>
       </div>
     </section>
+        <section class="card" id="reader">
+      <h2>Case Study Preview</h2>
+      <iframe src="Three-Link%20Manipulator.pdf" title="Three-Link Manipulator Case Study PDF"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Eng. Aya Hazem Dweik & Prof. Dr. Karim A. Tahboub — Robotics Case Study
+  </footer>
+
+  <script>
+    function copyCitation(btn) {
+      const text = document.getElementById('cite-text').innerText;
+      navigator.clipboard.writeText(text);
+      btn.innerText = 'Copied ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerText = 'Copy Citation';
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
+
 
