@@ -397,13 +397,200 @@
       </div>
     </section>
 
-    <section class="card" id="robot-model">
-      <h2> Diagram of the Three-Link Manipulator</h2>
-      <div class="robot-preview">
-        <img src="manipulator%20screen.png" alt="Three-Link Robotic Manipulator CAD Model">
-        <p class="robot-caption">Diagram of the Three-Link Manipulator (Two Prismatic Joints and One Revolute Joint)</p>
+  <section class="card" id="robot-model">
+  <style>
+    .diagram-showcase {
+      margin-top: 20px;
+      background: linear-gradient(180deg, #f8fafc 0%, var(--surface-tint) 100%);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .image-stage {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .image-stage img {
+      max-width: 100%;
+      max-height: 480px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .image-stage:hover img {
+      transform: scale(1.015);
+    }
+
+    .legend-wrapper {
+      margin-top: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .legend-header {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--primary-mid);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-header::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-accent);
+    }
+
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .frame-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .frame-badge:hover {
+      background: #ffffff;
+      border-color: var(--primary-accent);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .frame-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .f0-color { background-color: #1e293b; }
+    .f1-color { background-color: #2563eb; }
+    .f2-color { background-color: #16a34a; }
+    .f3-color { background-color: #ea580c; }
+    .f4-color { background-color: #dc2626; }
+
+    .frame-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .frame-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .frame-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .robot-caption {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      .diagram-showcase { padding: 14px; }
+      .image-stage { padding: 12px; }
+      .frames-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+
+  <h2>Diagram of the Three-Link Manipulator</h2>
+
+  <div class="diagram-showcase">
+    <div class="image-stage">
+      <img src="manipulator%20screen.png" alt="Three-Link Robotic Manipulator CAD Model">
+    </div>
+
+    <div class="legend-wrapper">
+      <div class="legend-header">Coordinate Frames Color Legend (Frame 0 – Frame 4)</div>
+      <div class="frames-grid">
+        
+        <div class="frame-badge">
+          <span class="frame-dot f0-color"></span>
+          <div class="frame-info">
+            <span class="frame-title">Frame 0</span>
+            <span class="frame-desc">Base Frame</span>
+          </div>
+        </div>
+
+        <div class="frame-badge">
+          <span class="frame-dot f1-color"></span>
+          <div class="frame-info">
+            <span class="frame-title">Frame 1</span>
+            <span class="frame-desc">Joint 1 (Prismatic)</span>
+          </div>
+        </div>
+
+        <div class="frame-badge">
+          <span class="frame-dot f2-color"></span>
+          <div class="frame-info">
+            <span class="frame-title">Frame 2</span>
+            <span class="frame-desc">Joint 2 (Prismatic)</span>
+          </div>
+        </div>
+
+        <div class="frame-badge">
+          <span class="frame-dot f3-color"></span>
+          <div class="frame-info">
+            <span class="frame-title">Frame 3</span>
+            <span class="frame-desc">Joint 3 (Revolute)</span>
+          </div>
+        </div>
+
+        <div class="frame-badge">
+          <span class="frame-dot f4-color"></span>
+          <div class="frame-info">
+            <span class="frame-title">Frame 4</span>
+            <span class="frame-desc">End-Effector</span>
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
+
+    <p class="robot-caption">Figure 1: CAD Model and Coordinate Frame Assignment (Frame 0 – Frame 4) of the 3-DOF Manipulator</p>
+  </div>
+</section>
+
   </main>
 
   <footer>
@@ -425,4 +612,3 @@
 
 </body>
 </html>
-" بدي يكون شكل الموقع كتير مرتب والصورة ظاهرة بطريقة مميزو
