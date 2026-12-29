@@ -397,12 +397,24 @@
       </div>
     </section>
 
-    <section class="card" id="robot-model">
+  <section class="card" id="robot-model">
   <style>
     @media (max-width: 640px) {
-      #robot-model .hide-on-mobile { display: none !important; }
-      #robot-model .frames-bar { justify-content: center !important; padding: 8px 6px !important; }
-      #robot-model .frames-list { gap: 8px !important; font-size: 0.68rem !important; width: 100%; justify-content: space-around; }
+      #robot-model .frames-bar { 
+        padding: 7px 8px !important; 
+        gap: 6px !important; 
+      }
+      #robot-model .dots-group { 
+        gap: 3px !important; 
+      }
+      #robot-model .dots-group span { 
+        width: 7px !important; 
+        height: 7px !important; 
+      }
+      #robot-model .frames-list { 
+        gap: 6px !important; 
+        font-size: 0.62rem !important; 
+      }
     }
   </style>
 
@@ -411,8 +423,8 @@
     
     <div style="display: inline-block; max-width: 100%; background: #ffffff; border-radius: 8px; border: 1px solid #dbeafe; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); overflow: hidden;">
       
-      <div class="frames-bar" style="background: #f8fafc; padding: 8px 14px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-        <div class="hide-on-mobile" style="display: flex; gap: 5px; flex-shrink: 0;">
+      <div class="frames-bar" style="background: #f8fafc; padding: 8px 14px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap;">
+        <div class="dots-group" style="display: flex; gap: 5px; flex-shrink: 0;">
           <span style="width: 9px; height: 9px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
           <span style="width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block;"></span>
           <span style="width: 9px; height: 9px; border-radius: 50%; background: #3b82f6; display: inline-block;"></span>
@@ -438,6 +450,7 @@
 
   </div>
 </section>
+
 
 
 
