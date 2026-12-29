@@ -428,6 +428,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     #robot-model .dots {
@@ -478,6 +479,10 @@
       #robot-model .robot-preview {
         padding: 14px;
       }
+      #robot-model .axes {
+        font-size: 0.7rem;
+        gap: 7px;
+      }
     }
   </style>
 
@@ -489,11 +494,13 @@
           <span style="background:#ef4444;"></span>
           <span style="background:#22c55e;"></span>
           <span style="background:#3b82f6;"></span>
+          <span style="background:#e11d84;"></span>
         </div>
         <div class="axes">
           <span><i style="color:#ef4444; font-style:normal;">●</i> X</span>
           <span><i style="color:#22c55e; font-style:normal;">●</i> Y</span>
           <span><i style="color:#3b82f6; font-style:normal;">●</i> Z</span>
+          <span><i style="color:#e11d84; font-style:normal;">●</i> End-Effector</span>
         </div>
       </div>
       <img src="manipulator%20screen.png" alt="Three-Link Robotic Manipulator CAD Model">
@@ -502,6 +509,7 @@
     <p class="robot-caption">Diagram of the Three-Link Manipulator (Two Prismatic Joints and One Revolute Joint)</p>
   </div>
 </section>
+
 
 
 
