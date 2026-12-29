@@ -407,14 +407,12 @@
       background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
       background-size: 18px 18px;
       border: 1px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      text-align: center;
     }
 
     .cad-window {
-      width: 100%;
-      max-width: 720px;
+      display: inline-block;
+      max-width: 100%;
       background: #ffffff;
       border-radius: 14px;
       border: 1.5px solid #cbd5e1;
@@ -479,7 +477,6 @@
       position: relative;
       padding: 22px 22px 44px;
       background: #ffffff;
-      text-align: center;
     }
 
     .cad-viewport img {
@@ -504,20 +501,20 @@
       pointer-events: none;
     }
 
-    /* مربع الوصف مطابق تماماً لتصميم مربع الـ Citation */
-    .diagram-caption-box {
-      width: 100%;
-      max-width: 720px;
-      background: #eff6ff;
-      border: 1px solid #dbeafe;
-      border-left: 4px solid #2563eb;
-      padding: 14px 20px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: #0f172a;
-      font-weight: 500;
-      text-align: left;
+    .caption-wrapper {
       margin-top: 20px;
+    }
+
+    .robot-caption {
+      display: inline-block;
+      background: #ffffff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+      font-size: 0.92rem !important;
+      color: #0f172a !important;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
   </style>
 
@@ -545,11 +542,12 @@
       </div>
     </div>
 
-    <div class="diagram-caption-box">
-      <strong>Figure 1:</strong> Diagram of the Three-Link Manipulator (Two Prismatic Joints and One Revolute Joint).
+    <div class="caption-wrapper">
+      <p class="robot-caption">Diagram of the Three-Link Manipulator (Two Prismatic Joints and One Revolute Joint)</p>
     </div>
   </div>
 </section>
+
 
 
 
