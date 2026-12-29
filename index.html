@@ -397,17 +397,204 @@
       </div>
     </section>
 
-       <section class="card" id="robot-model">
-      <h2>Diagram of the Three-Link Manipulator</h2>
-      <div class="robot-preview">
-        <div class="image-frame">
-          <img src="manipulator%20screen.png" alt="Three-Link Robotic Manipulator CAD Model">
+    <section class="card" id="robot-model">
+  <style>
+    .robot-preview {
+      margin-top: 22px;
+      padding: 36px 24px;
+      border-radius: 16px;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .cad-window {
+      display: inline-block;
+      max-width: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 
+        0 14px 30px -6px rgba(15, 23, 42, 0.10),
+        0 0 0 5px rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .cad-window:hover {
+      transform: translateY(-4px);
+      border-color: #2563eb;
+      box-shadow: 
+        0 20px 38px -6px rgba(37, 99, 235, 0.16),
+        0 0 0 5px rgba(239, 246, 255, 0.9);
+    }
+
+    .cad-topbar {
+      background: #f1f5f9;
+      padding: 10px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cad-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rgb-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .rgb-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .cad-filename {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.6px;
+    }
+
+    .axes-mini-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #475569;
+      background: #ffffff;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .axes-mini-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cad-viewport {
+      position: relative;
+      padding: 20px;
+      background: #ffffff;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .cad-viewport img {
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      transition: transform 0.25s ease-out;
+      transform-origin: center center;
+    }
+
+    .cad-viewport:hover img {
+      transform: scale(1.35);
+    }
+
+    .floating-spec {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 6px;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .cad-viewport:hover .zoom-hint {
+      opacity: 0;
+    }
+
+    .caption-wrapper {
+      margin-top: 20px;
+    }
+
+    .robot-caption {
+      display: inline-block;
+      background: #ffffff;
+      padding: 7px 20px;
+      border-radius: 50px;
+      border: 1px solid #dbeafe;
+      font-size: 0.9rem !important;
+      color: #0f172a !important;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+
+  <h2>Diagram of the Three-Link Manipulator</h2>
+  
+  <div class="robot-preview">
+    <div class="cad-window">
+      <div class="cad-topbar">
+        <div class="cad-title-group">
+          <div class="rgb-dots">
+            <span style="background:#ef4444;"></span>
+            <span style="background:#22c55e;"></span>
+            <span style="background:#3b82f6;"></span>
+          </div>
+          <span class="cad-filename">FIG 1.0 — KINEMATIC DIAGRAM</span>
         </div>
-        <div class="caption-wrapper">
-          <p class="robot-caption">Diagram of the Three-Link Manipulator (Two Prismatic Joints and One Revolute Joint)</p>
+
+        <div class="axes-mini-legend">
+          <span><i style="color:#ef4444; font-style:normal;">●</i> X</span>
+          <span><i style="color:#22c55e; font-style:normal;">●</i> Y</span>
+          <span><i style="color:#3b82f6; font-style:normal;">●</i> Z</span>
         </div>
       </div>
-    </section>
+
+      <div class="cad-viewport" 
+           onmousemove="const r=this.getBoundingClientRect(); this.querySelector('img').style.transformOrigin=((event.clientX-r.left)/r.width*100)+'% '+((event.clientY-r.top)/r.height*100)+'%';" 
+           onmouseleave="this.querySelector('img').style.transformOrigin='center center';">
+        <img src="manipulator%20screen.png" alt="Three-Link Robotic Manipulator CAD Model">
+        <span class="floating-spec">3-DOF • PPR Configuration</span>
+        <span class="zoom-hint">🔍 Hover to inspect</span>
+      </div>
+    </div>
+
+    <div class="caption-wrapper">
+      <p class="robot-caption">Diagram of the Three-Link Manipulator (Two Prismatic Joints and One Revolute Joint)</p>
+    </div>
+  </div>
+</section>
+
 
   </main>
 
